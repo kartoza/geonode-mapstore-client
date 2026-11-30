@@ -66,6 +66,7 @@ function DetailsToolbar({
     } = resource?.['@extras'] || {};
 
     const [copiedUrl, setCopiedUrl] = useState({
+        embed: false,
         resource: false,
         datasetowsurl: false
     });
@@ -90,6 +91,21 @@ function DetailsToolbar({
                     resource={resource}
                     component={DetailsToolbarButton}
                 />))}
+                {resource?.embed_url && <CopyToClipboard
+                    tooltipPosition="top"
+                    tooltipId={
+                        copiedUrl.embed
+                            ? 'gnhome.copiedEmbedUrl'
+                            : 'gnhome.copyEmbedUrl'
+                    }
+                    text={new URL(resource.embed_url, window.location.origin).href}
+                >
+                    <Button
+                        variant="default"
+                        onClick={()=> handleCopyPermalink('embed')}>
+                        <Glyphicon glyph="code" />
+                    </Button>
+                </CopyToClipboard>}
                 <CopyToClipboard
                     tooltipPosition="top"
                     tooltipId={

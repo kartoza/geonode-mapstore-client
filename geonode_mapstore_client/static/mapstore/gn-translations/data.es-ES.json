@@ -129,6 +129,8 @@
             "customFilterExample": "Filtro personalizado (Global)",
             "copiedResourceUrl": "Se copió la URL del recurso",
             "copyResourceUrl": "Copiar URL del recurso",
+            "copyEmbedUrl": "Copy embed URL",
+            "copiedEmbedUrl": "Embed URL copied!",
             "copiedDatasetOwsUrl": "¡Se copió la URL de OGC Web Services!",
             "copyDatasetOwsUrl": "Copiar URL de OGC Web Services",
             "copiedCapabilitiesUrl": "¡Se copió la URL de capacidades de WMS!",
