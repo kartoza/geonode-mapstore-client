@@ -27,7 +27,7 @@ import {
     setLinkedResourcesByPk,
     removeLinkedResourcesByPk
 } from '@js/api/geonode/v2';
-import { configureMap } from '@mapstore/framework/actions/config';
+import { configureMap, MAP_CONFIG_LOADED } from '@mapstore/framework/actions/config';
 import { mapSelector } from '@mapstore/framework/selectors/map';
 import { isMapInfoOpen } from '@mapstore/framework/selectors/mapInfo';
 import { getSelectedLayer } from '@mapstore/framework/selectors/layers';
@@ -92,7 +92,7 @@ import { updateAdditionalLayer } from '@mapstore/framework/actions/additionallay
 import { STYLE_OWNER_NAME } from '@mapstore/framework/utils/StyleEditorUtils';
 import { styleServiceSelector } from '@mapstore/framework/selectors/styleeditor';
 import { updateStyleService } from '@mapstore/framework/api/StyleEditor';
-import { CLICK_ON_MAP, resizeMap, CHANGE_MAP_VIEW, zoomToExtent } from '@mapstore/framework/actions/map';
+import { CLICK_ON_MAP, resizeMap, CHANGE_MAP_VIEW, zoomToExtent, CHANGE_MAP_CRS, changeMapScales } from '@mapstore/framework/actions/map';
 import { purgeMapInfoResults, closeIdentify, NEW_MAPINFO_REQUEST } from '@mapstore/framework/actions/mapInfo';
 import { saveError } from '@js/actions/gnsave';
 import {
@@ -118,7 +118,7 @@ import { forceUpdateMapLayout } from '@mapstore/framework/actions/maplayout';
 import { changeSetting } from "../../MapStore2/web/client/actions/playback";
 
 const FIT_BOUNDS_CONTROL = 'fitBounds';
-import { initIgracMapstore } from "@js/utils/IGRACUtils";
+import { initIgracMapstore, getDefaultProjection, getProjectionScales } from "@js/utils/IGRACUtils";
 
 const resourceTypes = {
     [ResourceTypes.DATASET]: {
@@ -164,12 +164,14 @@ const resourceTypes = {
                     const [mapConfig, gnLayer, newLayer] = response;
                     const {minx, miny, maxx, maxy } = newLayer?.bbox?.bounds || {};
                     const extent = newLayer?.bbox?.bounds && [minx, miny, maxx, maxy ];
+                    const defaultProjection = getDefaultProjection('Datasets', pk);
                     return Observable.of(
                         configureMap({
                             ...mapConfig,
                             map: {
                                 ...mapConfig.map,
                                 ...currentMap, // keep configuration for other pages when resource id is the same (eg: center, zoom)
+                                ...(defaultProjection && { projection: defaultProjection }),
                                 visualizationMode: ['3dtiles'].includes(subtype) ? VisualizationModes._3D : VisualizationModes._2D,
                                 layers: [
                                     ...mapConfig.map.layers,
@@ -230,9 +232,19 @@ const resourceTypes = {
             ]))
                 .switchMap(([baseConfig, resource]) => {
                     const [mapResource, mapViewerResource] = resource ?? [];
-                    const mapConfig = options.data
+                    const resourceMapConfig = options.data
                         ? options.data
                         : toMapStoreMapConfig(mapResource, baseConfig);
+                    const defaultProjection = getDefaultProjection('Maps', pk);
+                    const mapConfig = defaultProjection && resourceMapConfig?.map
+                        ? {
+                            ...resourceMapConfig,
+                            map: {
+                                ...resourceMapConfig.map,
+                                projection: defaultProjection
+                            }
+                        }
+                        : resourceMapConfig;
 
                     // Save playback
                     const playbackSettings = [];
@@ -717,7 +729,23 @@ export const gnZoomToFitBounds = (action$) =>
                 })
         );
 
+/** Apply the extra zoom levels */
+export const gnApplyProjectionExtraScales = (action$, store) =>
+    action$.ofType(MAP_CONFIG_LOADED, CHANGE_MAP_CRS)
+        .switchMap((action) => {
+            const map = mapSelector(store.getState());
+            const scales = getProjectionScales(map?.projection);
+            if (scales) {
+                return Observable.of(changeMapScales(scales));
+            }
+            // other projection: restore the default zoom levels
+            return action.type === CHANGE_MAP_CRS && map?.mapOptions?.view?.resolutions
+                ? Observable.of(changeMapScales())
+                : Observable.empty();
+        });
+
 export default {
+    gnApplyProjectionExtraScales,
     gnViewerRequestNewResourceConfig,
     gnViewerRequestResourceConfig,
     gnViewerSetNewResourceThumbnail,
