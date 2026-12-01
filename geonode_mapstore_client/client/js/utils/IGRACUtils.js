@@ -11,7 +11,7 @@ import {
 
 /** Extra zoom levels (scales), always applied when the map uses the projection. */
 export const EXTRA_SCALES = {
-    'EPSG:8857': [20000000]
+    'EPSG:8857': [95000000, 47000000, 20000000]
 };
 
 /** Get the scales of a projection including the EXTRA_SCALES, null when it has no extra scales. */
