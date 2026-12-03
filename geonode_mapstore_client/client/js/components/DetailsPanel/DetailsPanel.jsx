@@ -325,6 +325,17 @@ function DetailsPanel({
             </a>
         },
         {
+            // Only shown when the resource has collaborator groups
+            "label": "Collaborator project",
+            "value": resource?.collaborator_groups?.length > 0 && <>
+                {resource.collaborator_groups.map((group) => (
+                    <div key={group.name}>
+                        <a href={`/groups/group/${group.name}/`}>{group.title}</a>
+                    </div>
+                ))}
+            </>
+        },
+        {
             "label": "Abstract",
             "value": validateDataType(resource?.raw_abstract)?.length > 100 ? <div>{validateDataType(resource?.raw_abstract)?.substring(0, 100)}{extraContent}{' '}<a className="read-more-link" onClick={() => setReadMore(!readMore) }>{linkName}</a></div> : validateDataType(resource?.raw_abstract)
         },
