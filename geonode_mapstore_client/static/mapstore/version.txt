@@ -1,1 +1,1 @@
-geonode-mapstore-client-v4.0.0-7bfc457009ad5e2924adf3687b23e99c4b106104
+geonode-mapstore-client-v4.0.0-9a87cd2be94415a8d84b2851108157bb35bc2a88
