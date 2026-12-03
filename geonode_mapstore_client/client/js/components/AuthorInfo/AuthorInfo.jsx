@@ -45,6 +45,17 @@ function AuthorInfo({ resource, readOnly, formatHref, ...props }) {
             </ALink>
           </> : null
         }
+        {resource?.collaborator_groups?.length > 0 && (
+            <>
+                <span style={{ marginLeft: "3px" }}>with</span>{' '}
+                {resource.collaborator_groups.map((group, idx) => (
+                    <React.Fragment key={group.name}>
+                        {idx > 0 && ', '}
+                        <a href={`/groups/group/${group.name}/`}>{group.title || group.name}</a>
+                    </React.Fragment>
+                ))}
+            </>
+        )}
     </p>);
 }
 

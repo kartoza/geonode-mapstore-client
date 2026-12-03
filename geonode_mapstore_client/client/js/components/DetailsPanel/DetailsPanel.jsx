@@ -666,6 +666,20 @@ function DetailsPanel({
                             && <>{' '}/{' '}{moment(resource.date).format('MMMM Do YYYY')}</>}
                         </p>
                         }
+                        {resource?.collaborator_groups?.length > 0 && (
+                            <p
+                                className="gn-details-panel-collaborators"
+                                title={resource.collaborator_groups.map((group) => group.title || group.name).join(', ')}
+                            >
+                                <span>collaboration with</span>{' '}
+                                {resource.collaborator_groups.map((group, idx) => (
+                                    <React.Fragment key={group.name}>
+                                        {idx > 0 && ', '}
+                                        <a href={`/groups/group/${group.name}/`}>{group.title || group.name}</a>
+                                    </React.Fragment>
+                                ))}
+                            </p>
+                        )}
 
                         <EditAbstract disabled tagName="span" abstract={resource?.abstract} onEdit={editAbstract} />
                         <p>

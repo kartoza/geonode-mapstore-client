@@ -170,25 +170,25 @@ const ResourceCard = forwardRef(({
                                 readOnly={readOnly}
                                 formatHref={formatHref}
                             />
-                            <div className="gn-card-actions">
-                                {!readOnly && (detailUrl || metadataDetailUrl) && (
-                                    <div
-                                        className={`${
-                                            options && options.length === 0
-                                                ? 'gn-card-view-editor-right'
-                                                : 'gn-card-view-editor'
-                                        }`}
+                        </div>
+                        <div className="gn-card-actions">
+                            {!readOnly && (detailUrl || metadataDetailUrl) && (
+                                <div
+                                    className={`${
+                                        options && options.length === 0
+                                            ? 'gn-card-view-editor-right'
+                                            : 'gn-card-view-editor'
+                                    }`}
+                                >
+                                    <Button
+                                        variant="primary"
+                                        href={(resourceCanPreviewed || canView) ? detailUrl : metadataDetailUrl}
+                                        rel="noopener noreferrer"
                                     >
-                                        <Button
-                                            variant="primary"
-                                            href={(resourceCanPreviewed || canView) ? detailUrl : metadataDetailUrl}
-                                            rel="noopener noreferrer"
-                                        >
-                                            <Message msgId={`gnhome.view`} />
-                                        </Button>
-                                    </div>
-                                )}
-                            </div>
+                                        <Message msgId={`gnhome.view`} />
+                                    </Button>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
