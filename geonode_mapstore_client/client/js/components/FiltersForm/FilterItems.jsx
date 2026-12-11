@@ -112,6 +112,7 @@ function FilterItem({
                 value={values.q || ''}
                 debounceTime={300}
                 onChange={(q) => onChange({ q })}
+                autoFocus
             />
         );
     }
