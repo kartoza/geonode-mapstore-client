@@ -268,3 +268,14 @@ div.chart-color-class-modal {
         background-color: transparent;
     }
 }
+
+@media (max-width: @screen-xs-max) {
+    // iOS Safari auto-zooms the page on focus when an input's effective
+    // font-size is below 16px, which the inherited 0.875rem (14px) base is.
+    input,
+    select,
+    textarea,
+    .form-control {
+        font-size: 16px;
+    }
+}
