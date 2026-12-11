@@ -6,7 +6,7 @@
  * LICENSE file in the root directory of this source tree.
  */
 
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect } from 'react';
 import Dropdown from '@js/components/Dropdown';
 import Button from '@js/components/Button';
 import Badge from '@js/components/Badge';
@@ -46,6 +46,39 @@ const FiltersMenu = forwardRef(({
     function handleToggleCardLayoutStyle() {
         setCardLayoutStyle(cardLayoutStyle === 'grid' ? 'list' : 'grid');
     }
+
+    useEffect(() => {
+        // The page also loads legacy bootstrap.min.js, whose dropdown.js plugin
+        // independently reacts to arrow keys on any .dropdown-menu it finds in
+        // the document and moves focus itself, in addition to react-bootstrap's
+        // own handling. The two combined advance focus by two items per key
+        // press, skipping every other option. Intercepting in the capture phase
+        // runs before any bubble-phase listener regardless of script load
+        // order, so we take over the navigation ourselves here instead of
+        // leaving it to a race between the two.
+        function handleOrderMenuArrowKey(event) {
+            if (event.keyCode !== 38 && event.keyCode !== 40) {
+                return;
+            }
+            const menu = event.target.closest && event.target.closest('ul[aria-labelledby="sort-dropdown"]');
+            if (!menu) {
+                return;
+            }
+            event.stopPropagation();
+            event.preventDefault();
+            const items = Array.from(menu.querySelectorAll('[tabindex="-1"]'));
+            if (items.length === 0) {
+                return;
+            }
+            const activeIndex = items.indexOf(document.activeElement);
+            const nextIndex = event.keyCode === 40
+                ? (activeIndex === items.length - 1 ? 0 : activeIndex + 1)
+                : (activeIndex <= 0 ? items.length - 1 : activeIndex - 1);
+            items[nextIndex].focus();
+        }
+        document.addEventListener('keydown', handleOrderMenuArrowKey, true);
+        return () => document.removeEventListener('keydown', handleOrderMenuArrowKey, true);
+    }, []);
 
     const orderButtonNode = orderOptions.length > 0 &&
         <Dropdown pullRight={orderAlign === 'right'} id="sort-dropdown">
