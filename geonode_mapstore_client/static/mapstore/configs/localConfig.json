@@ -2570,7 +2570,12 @@
                                 {
                                     "type": "text",
                                     "labelId": "gnviewer.language",
-                                    "value": "{get(state('gnResourceSelectedLayerDataset'), 'language')}"
+                                    "value": "{get(state('gnResourceSelectedLayerDataset'), 'language_title', get(state('gnResourceSelectedLayerDataset'), 'language'))}"
+                                },
+                                {
+                                    "type": "text",
+                                    "labelId": "gnviewer.maintenanceFrequency",
+                                    "value": "{get(state('gnResourceSelectedLayerDataset'), 'maintenance_frequency_title', get(state('gnResourceSelectedLayerDataset'), 'maintenance_frequency'))}"
                                 },
                                 {
                                     "type": "html",

@@ -184,7 +184,12 @@ function ResourceDetailsPanel({
                 {
                     "type": "text",
                     "labelId": "gnviewer.language",
-                    "value": "{get(state('gnResourceData'), 'language')}"
+                    "value": "{get(state('gnResourceData'), 'language_title', get(state('gnResourceData'), 'language'))}"
+                },
+                {
+                    "type": "text",
+                    "labelId": "gnviewer.maintenanceFrequency",
+                    "value": "{get(state('gnResourceData'), 'maintenance_frequency_title', get(state('gnResourceData'), 'maintenance_frequency'))}"
                 },
                 {
                     "type": "html",
