@@ -318,9 +318,11 @@
             "syncErrorMessage": "Failed to sync resources",
             "syncWarningMessage": "The sync process updated following resources: {successTitles}. Could not update the following resources: {errorTitles}. This may be because the resources have been deleted from the database",
             "applyStyle": "Apply",
+            "project": "Project",
             "resourceOrigin": {
                 "a": "a",
-                "from": "from"
+                "from": "from",
+                "by": "by"
             },
             "styleEditorCloseTitle": "Pending changes",
             "styleEditorCloseMessage": "Are you sure you want to close the style editor without apply the changes?",

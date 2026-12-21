@@ -109,6 +109,16 @@ function ResourceDetailsPanel({
                     "value": "{get(state('gnResourceData'), 'title')}"
                 },
                 {
+                    "type": "query",
+                    "labelId": "gnviewer.project",
+                    "value": "{get(state('gnResourceData'), 'group')}",
+                    "valueKey": "title",
+                    "pathname": "/",
+                    "queryTemplate": {
+                        "filter{group.in}": "${pk}"
+                    }
+                },
+                {
                     "type": "date",
                     "format": "YYYY-MM-DD HH:mm",
                     "labelId": "{getDateTypeLabelId(state('gnResourceData'))}",

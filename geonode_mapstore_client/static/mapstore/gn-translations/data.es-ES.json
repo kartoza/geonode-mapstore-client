@@ -282,9 +282,11 @@
             "syncErrorMessage": "Error al sincronizar recursos",
             "syncWarningMessage": "El proceso de sincronización actualizó los siguientes recursos: {successTitles}. No se pudieron actualizar los siguientes recursos: {errorTitles}. Esto puede deberse a que los recursos se han eliminado de la base de datos.",
             "applyStyle": "Aplicar",
+            "project": "Proyecto",
             "resourceOrigin": {
                 "a": "una",
-                "from": "de"
+                "from": "de",
+                "by": "por"
             },
             "styleEditorCloseTitle": "Cambios pendientes",
             "styleEditorCloseMessage": "¿Está seguro de que desea cerrar el editor de estilos sin aplicar los cambios?",

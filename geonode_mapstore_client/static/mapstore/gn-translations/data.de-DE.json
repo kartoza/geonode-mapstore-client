@@ -284,9 +284,11 @@
             "syncErrorMessage": "Fehler beim Synchronisieren der Ressourcen",
             "syncWarningMessage": "Der Synchronisierungsprozess hat die folgenden Ressourcen aktualisiert: {successTitles}. Die folgenden Ressourcen konnten nicht aktualisiert werden: {errorTitles}. Dies kann daran liegen, dass die Ressourcen aus der Datenbank gelöscht wurden",
             "applyStyle": "anwenden",
+            "project": "Projekt",
             "resourceOrigin": {
                 "a": "eine",
-                "from": "von"
+                "from": "von",
+                "by": "von"
             },
             "styleEditorCloseTitle": "Ausstehende Änderungen",
             "styleEditorCloseMessage": "Möchten Sie den Stileditor wirklich schließen, ohne die Änderungen zu übernehmen?",

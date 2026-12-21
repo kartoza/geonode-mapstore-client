@@ -134,7 +134,8 @@ def run_setup_hooks(*args, **kwargs):
             "executions",
             "thumbnail_url",
             "created",
-            "favorite"
+            "favorite",
+            "group"
         ],
     }
     settings.REST_API_PRESETS["dataset_list"] = {

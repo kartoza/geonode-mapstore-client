@@ -136,7 +136,16 @@ function DetailsPanel({
                         {resource.resource_type}
                     </ALink> : <Text component="span" strong>{resource.resource_type}</Text>}
                     {' '}
-                    <Message msgId="gnviewer.resourceOrigin.from" />
+                    {/* Delft: "a <type> from <project> by <owner>" */}
+                    {resource?.group?.pk ? <>
+                        <Message msgId="gnviewer.resourceOrigin.from" />
+                        {' '}
+                        {enableFilters ? <ALink href={handleFormatHref({ query: { 'filter{group.in}': `${resource.group.pk}` } })}>
+                            {resource.group.title || resource.group.name}
+                        </ALink> : <Text component="span" strong>{resource.group.title || resource.group.name}</Text>}
+                        {' '}
+                    </> : null}
+                    <Message msgId="gnviewer.resourceOrigin.by" />
                     {' '}
                     {resource?.owner?.avatar
                         ? <img src={resource?.owner.avatar} alt={resource?.owner?.username} className="ms-resource-icon-logo" />

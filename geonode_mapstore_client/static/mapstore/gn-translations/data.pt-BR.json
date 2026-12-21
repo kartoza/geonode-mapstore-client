@@ -270,9 +270,11 @@
             "applyStyle": "Aplicar",
             "addMainFiles": "Adicionar arquivos principais",
             "cancelUpload": "Cancelar Upload",
+            "project": "Projeto",
             "resourceOrigin": {
                 "a": "a",
-                "from": "from"
+                "from": "from",
+                "by": "por"
             },
             "syncSuccessdashboardTitle": "Painel sincronizado com sucesso",
             "styleEditorCloseTitle": "Alterações pendentes",

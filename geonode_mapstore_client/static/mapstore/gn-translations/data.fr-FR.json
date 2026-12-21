@@ -283,9 +283,11 @@
             "syncErrorMessage": "Échec de la synchronisation des ressources",
             "syncWarningMessage": "Le processus de synchronisation a mis à jour les ressources suivantes : {successTitles}. Impossible de mettre à jour les ressources suivantes : {errorTitles}. Cela peut être dû au fait que les ressources ont été supprimées de la base de données",
             "applyStyle": "Appliquer",
+            "project": "Projet",
             "resourceOrigin": {
                 "a": "une",
-                "from": "de"
+                "from": "de",
+                "by": "par"
             },
             "styleEditorCloseTitle": "Modifications en attente",
             "styleEditorCloseMessage": "Voulez-vous vraiment fermer l'éditeur de style sans appliquer les modifications ?",

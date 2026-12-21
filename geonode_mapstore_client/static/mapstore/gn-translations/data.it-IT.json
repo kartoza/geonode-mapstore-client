@@ -285,9 +285,11 @@
             "syncErrorMessage": "Impossibile sincronizzare le risorse",
             "syncWarningMessage": "Il processo di sincronizzazione ha aggiornato le seguenti risorse: {successTitles}. Impossibile aggiornare le seguenti risorse: {errorTitles}. Ciò può essere dovuto al fatto che le risorse sono state eliminate dal database",
             "applyStyle": "Applica",
+            "project": "Progetto",
             "resourceOrigin": {
                 "a": "una",
-                "from": "di"
+                "from": "di",
+                "by": "di"
             },
             "styleEditorCloseTitle": "Modifiche non applicate",
             "styleEditorCloseMessage": "Sei sicuro di voler chiudere l'editor di stile senza applicare le modifiche?",

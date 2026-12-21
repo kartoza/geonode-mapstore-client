@@ -3689,12 +3689,28 @@
                                 "width": 10,
                                 "labelId": "gnviewer.columnOwner",
                                 "noDataLabelId": "resourcesCatalog.emptyUnknown"
+                            },
+                            {
+                                "path": "group",
+                                "itemValue": "pk",
+                                "itemLabel": "title",
+                                "filter": "filter{group.in}",
+                                "icon": { "glyph": "1-group" },
+                                "width": 20,
+                                "labelId": "gnviewer.project"
                             }
                         ],
                         "grid": [
                             {
                                 "path": "title",
                                 "target": "header"
+                            },
+                            {
+                                "path": "group",
+                                "itemValue": "pk",
+                                "itemLabel": "title",
+                                "filter": "filter{group.in}",
+                                "icon": { "glyph": "1-group" }
                             },
                             {
                                 "path": "owner.username",
