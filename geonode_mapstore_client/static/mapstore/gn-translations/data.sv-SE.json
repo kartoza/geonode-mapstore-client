@@ -267,6 +267,7 @@
             "syncWarningMessage": "The sync process updated following resources: {successTitles}. Could not update the following resources: {errorTitles}. This may be because the resources have been deleted from the database",
             "applyStyle": "Apply",
             "project": "Project",
+            "collaboratorProject": "Collaborator project",
             "resourceOrigin": {
                 "a": "a",
                 "from": "from",

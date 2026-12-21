@@ -285,6 +285,7 @@
             "syncWarningMessage": "Der Synchronisierungsprozess hat die folgenden Ressourcen aktualisiert: {successTitles}. Die folgenden Ressourcen konnten nicht aktualisiert werden: {errorTitles}. Dies kann daran liegen, dass die Ressourcen aus der Datenbank gelöscht wurden",
             "applyStyle": "anwenden",
             "project": "Projekt",
+            "collaboratorProject": "Collaborator project",
             "resourceOrigin": {
                 "a": "eine",
                 "from": "von",

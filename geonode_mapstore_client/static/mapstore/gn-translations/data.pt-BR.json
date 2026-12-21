@@ -271,6 +271,7 @@
             "addMainFiles": "Adicionar arquivos principais",
             "cancelUpload": "Cancelar Upload",
             "project": "Projeto",
+            "collaboratorProject": "Collaborator project",
             "resourceOrigin": {
                 "a": "a",
                 "from": "from",

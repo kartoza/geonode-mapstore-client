@@ -114,6 +114,11 @@ function ResourceDetailsPanel({
                     "value": "{getProjectLink(get(state('gnResourceData'), 'group'))}"
                 },
                 {
+                    "type": "link",
+                    "labelId": "gnviewer.collaboratorProject",
+                    "value": "{getCollaboratorProjects(get(state('gnResourceData'), 'collaborator_groups'))}"
+                },
+                {
                     "type": "date",
                     "format": "YYYY-MM-DD HH:mm",
                     "labelId": "{getDateTypeLabelId(state('gnResourceData'))}",

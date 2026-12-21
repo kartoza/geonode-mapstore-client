@@ -75,6 +75,23 @@ function getProjectLink(group) {
     }];
 }
 
+/**
+ * Delft: collaborator projects (groups) of a resource as links to the group pages.
+ * @param {object[]} groups `collaborator_groups` of the resource
+ * @return {object[]} items for the "link" field type
+ */
+function getCollaboratorProjects(groups) {
+    if (!isArray(groups)) {
+        return [];
+    }
+    return groups
+        .filter(group => group?.name)
+        .map(group => ({
+            href: `/groups/group/${group.name}/`,
+            value: group.title || group.name
+        }));
+}
+
 const getCreateNewMapLink = (resource) => {
     return `#/map/new?gn-dataset=${resource?.pk}:${resource?.subtype || ""}`;
 };
@@ -89,6 +106,7 @@ export const getPluginsContext = () => ({
     getUserResourceName,
     getUserResourceNames,
     getProjectLink,
+    getCollaboratorProjects,
     getRegionsHierarchy,
     isDocumentExternalSource,
     getCataloguePath,

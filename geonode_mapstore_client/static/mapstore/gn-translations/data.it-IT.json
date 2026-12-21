@@ -286,6 +286,7 @@
             "syncWarningMessage": "Il processo di sincronizzazione ha aggiornato le seguenti risorse: {successTitles}. Impossibile aggiornare le seguenti risorse: {errorTitles}. Ciò può essere dovuto al fatto che le risorse sono state eliminate dal database",
             "applyStyle": "Applica",
             "project": "Progetto",
+            "collaboratorProject": "Collaborator project",
             "resourceOrigin": {
                 "a": "una",
                 "from": "di",
