@@ -156,6 +156,25 @@ function DetailsPanel({
                     </ALink> : <Text component="span" strong>{resource?.owner?.username}</Text>}
                     {(resource?.date_type && resource?.date) ? <>{' '}/{' '}{moment(resource.date).format('MMMM Do YYYY')}</> : null}
                 </Text>
+                {/* Delft: collaboration with the collaborator projects */}
+                {resource?.collaborator_groups?.length > 0 ? (
+                    <Text
+                        className="ms-details-collaborators"
+                        classNames={['_padding-lr-md', '_padding-b-sm']}
+                        fontSize="sm"
+                    >
+                        <span title={resource.collaborator_groups.map((group) => group.title || group.name).join(', ')}>
+                            <Message msgId="gnviewer.collaborationWith" />
+                            {' '}
+                            {resource.collaborator_groups.map((group, idx) => (
+                                <React.Fragment key={group.name}>
+                                    {idx > 0 ? ', ' : null}
+                                    <a href={`/groups/group/${group.name}/`}>{group.title || group.name}</a>
+                                </React.Fragment>
+                            ))}
+                        </span>
+                    </Text>
+                ) : null}
                 {resource?.abstract
                     ? <SafeHtml className="ms-text _padding-sm" html={resource?.abstract} />
                     : null}

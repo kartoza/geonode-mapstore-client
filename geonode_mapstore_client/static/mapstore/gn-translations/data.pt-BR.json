@@ -272,10 +272,12 @@
             "cancelUpload": "Cancelar Upload",
             "project": "Projeto",
             "collaboratorProject": "Collaborator project",
+            "collaborationWith": "em colaboração com",
             "resourceOrigin": {
                 "a": "a",
                 "from": "from",
-                "by": "por"
+                "by": "por",
+                "with": "com"
             },
             "syncSuccessdashboardTitle": "Painel sincronizado com sucesso",
             "styleEditorCloseTitle": "Alterações pendentes",

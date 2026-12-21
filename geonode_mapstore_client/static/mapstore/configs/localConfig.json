@@ -3713,6 +3713,14 @@
                                 "icon": { "glyph": "1-group" }
                             },
                             {
+                                "path": "collaborator_groups",
+                                "itemValue": "name",
+                                "itemLabel": "title",
+                                "href": "/groups/group/${name}/",
+                                "prefixId": "gnviewer.resourceOrigin.with",
+                                "separator": ", "
+                            },
+                            {
                                 "path": "owner.username",
                                 "target": "footer",
                                 "icon": { "glyph": "user" },

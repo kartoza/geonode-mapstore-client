@@ -287,10 +287,12 @@
             "applyStyle": "Applica",
             "project": "Progetto",
             "collaboratorProject": "Collaborator project",
+            "collaborationWith": "in collaborazione con",
             "resourceOrigin": {
                 "a": "una",
                 "from": "di",
-                "by": "di"
+                "by": "di",
+                "with": "con"
             },
             "styleEditorCloseTitle": "Modifiche non applicate",
             "styleEditorCloseMessage": "Sei sicuro di voler chiudere l'editor di stile senza applicare le modifiche?",

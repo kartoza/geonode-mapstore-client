@@ -267,10 +267,12 @@
             "applyStyle": "Apply",
             "project": "Project",
             "collaboratorProject": "Collaborator project",
+            "collaborationWith": "in samenwerking met",
             "resourceOrigin": {
                 "a": "a",
                 "from": "from",
-                "by": "door"
+                "by": "door",
+                "with": "met"
             },
             "styleEditorCloseTitle": "Pending changes",
             "styleEditorCloseMessage": "Are you sure you want to close the style editor without apply the changes?",
