@@ -2562,8 +2562,8 @@
                                 {
                                     "type": "query",
                                     "labelId": "gnviewer.regions",
-                                    "value": "{get(state('gnResourceSelectedLayerDataset'), 'regions')}",
-                                    "valueKey": "code",
+                                    "value": "{getRegionsHierarchy(get(state('gnResourceSelectedLayerDataset'), 'regions'))}",
+                                    "valueKey": "name",
                                     "pathname": "/",
                                     "queryTemplate": {
                                         "filter{regions.code.in}": "${code}"

@@ -45,6 +45,25 @@ function getUserResourceNames(users = []) {
     });
 }
 
+/**
+ * Delft: show every region with its parents ("Africa -> Kenya -> Nairobi").
+ */
+export function getRegionsHierarchy(regions = []) {
+    if (!isArray(regions)) {
+        return [];
+    }
+    const parentCodes = regions.reduce((acc, region) => [
+        ...acc,
+        ...(region?.parents || []).map(parent => parent.code)
+    ], []);
+    return regions
+        .filter(region => !parentCodes.includes(region.code))
+        .map(region => ({
+            ...region,
+            name: [...(region.parents || []), region].map(({ name }) => name).join(' -> ')
+        }));
+}
+
 const getCreateNewMapLink = (resource) => {
     return `#/map/new?gn-dataset=${resource?.pk}:${resource?.subtype || ""}`;
 };
@@ -58,6 +77,7 @@ export const getPluginsContext = () => ({
     userHasPermission: (user, perm) => user?.perms?.includes(perm),
     getUserResourceName,
     getUserResourceNames,
+    getRegionsHierarchy,
     isDocumentExternalSource,
     getCataloguePath,
     getCreateNewMapLink,

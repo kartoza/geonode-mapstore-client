@@ -176,7 +176,7 @@ function ResourceDetailsPanel({
                 {
                     "type": "query",
                     "labelId": "gnviewer.regions",
-                    "value": "{get(state('gnResourceData'), 'regions')}",
+                    "value": "{getRegionsHierarchy(get(state('gnResourceData'), 'regions'))}",
                     "valueKey": "name",
                     "pathname": "/",
                     "queryTemplate": {
