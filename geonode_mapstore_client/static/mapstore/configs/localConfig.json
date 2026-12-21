@@ -3669,7 +3669,7 @@
                                 "labelId": "gnviewer.columnTitle"
                             },
                             {
-                                "path": "description",
+                                "path": "raw_abstract",
                                 "width": 30,
                                 "labelId": "resourcesCatalog.columnDescription"
                             },
@@ -3706,26 +3706,34 @@
                                 "target": "header"
                             },
                             {
+                                "path": "raw_abstract",
+                                "className": "ms-resource-card-abstract",
+                                "showFullContent": true
+                            },
+                            {
+                                "path": "owner",
+                                "row": "origin",
+                                "itemValue": "username",
+                                "itemLabel": "username",
+                                "href": "/people/profile/${username}/",
+                                "image": { "path": "owner.avatar" }
+                            },
+                            {
                                 "path": "group",
+                                "row": "origin",
                                 "itemValue": "pk",
                                 "itemLabel": "title",
                                 "href": "/groups/group/${name}/",
-                                "icon": { "glyph": "1-group" }
+                                "prefixId": "gnviewer.resourceOrigin.from"
                             },
                             {
                                 "path": "collaborator_groups",
+                                "row": "origin",
                                 "itemValue": "name",
                                 "itemLabel": "title",
                                 "href": "/groups/group/${name}/",
                                 "prefixId": "gnviewer.resourceOrigin.with",
                                 "separator": ", "
-                            },
-                            {
-                                "path": "owner.username",
-                                "target": "footer",
-                                "icon": { "glyph": "user" },
-                                "image": { "path": "owner.avatar" },
-                                "noDataLabelId": "resourcesCatalog.emptyUnknown"
                             }
                         ]
                     },
