@@ -64,6 +64,17 @@ export function getRegionsHierarchy(regions = []) {
         }));
 }
 
+/** Delft: project (group) of a resource as a link to the group page. */
+function getProjectLink(group) {
+    if (!group?.name) {
+        return [];
+    }
+    return [{
+        href: `/groups/group/${group.name}/`,
+        value: group.title || group.name
+    }];
+}
+
 const getCreateNewMapLink = (resource) => {
     return `#/map/new?gn-dataset=${resource?.pk}:${resource?.subtype || ""}`;
 };
@@ -77,6 +88,7 @@ export const getPluginsContext = () => ({
     userHasPermission: (user, perm) => user?.perms?.includes(perm),
     getUserResourceName,
     getUserResourceNames,
+    getProjectLink,
     getRegionsHierarchy,
     isDocumentExternalSource,
     getCataloguePath,
