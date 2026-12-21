@@ -2495,13 +2495,6 @@
                                     "value": "{get(state('gnResourceSelectedLayerDataset'), 'title')}"
                                 },
                                 {
-                                    "type": "link",
-                                    "labelId": "gnviewer.owner",
-                                    "href": "{getOwnerProfileUrl(state('gnResourceSelectedLayerDataset'))}",
-                                    "value": "{getUserResourceName(get(state('gnResourceSelectedLayerDataset'), 'owner'))}",
-                                    "disableIf": "{not get(state('gnResourceSelectedLayerDataset'), 'owner.username')}"
-                                },
-                                {
                                     "type": "date",
                                     "format": "YYYY-MM-DD HH:mm",
                                     "labelId": "{getDateTypeLabelId(state('gnResourceSelectedLayerDataset'))}",
@@ -3801,41 +3794,9 @@
                                     "disableIf": "{not state('user')}"
                                 },
                                 {
-                                    "id": "remote",
-                                    "labelId": "gnhome.remote",
-                                    "type": "filter"
-                                },
-                                {
                                     "id": "dataset",
                                     "labelId": "gnhome.datasets",
-                                    "type": "filter",
-                                    "items": [
-                                        {
-                                            "id": "store-vector",
-                                            "labelId": "gnhome.vector",
-                                            "type": "filter"
-                                        },
-                                        {
-                                            "id": "store-raster",
-                                            "labelId": "gnhome.raster",
-                                            "type": "filter"
-                                        },
-                                        {
-                                            "id": "store-time-series",
-                                            "labelId": "gnhome.timeSeries",
-                                            "type": "filter"
-                                        },
-                                        {
-                                            "id": "3dtiles",
-                                            "labelId": "gnhome.3dtiles",
-                                            "type": "filter"
-                                        },
-                                        {
-                                            "id": "tabular",
-                                            "labelId": "gnhome.tabular",
-                                            "type": "filter"
-                                        }
-                                    ]
+                                    "type": "filter"
                                 },
                                 {
                                     "id": "document",
@@ -3848,18 +3809,8 @@
                                     "type": "filter"
                                 },
                                 {
-                                    "id": "mapviewer",
-                                    "labelId": "gnhome.mapviewers",
-                                    "type": "filter"
-                                },
-                                {
                                     "id": "geostory",
                                     "labelId": "gnhome.geostories",
-                                    "type": "filter"
-                                },
-                                {
-                                    "id": "dashboard",
-                                    "labelId": "gnhome.dashboards",
                                     "type": "filter"
                                 }
                             ]

@@ -42,9 +42,9 @@
             "maps": "Cartes",
             "map": "Carte",
             "mapviewers": "Visionneuses de cartes",
-            "geostory": "GeoStory",
-            "geostories": "GeoStories",
-            "createGeostory": "Créer une geostory",
+            "geostory": "Story",
+            "geostories": "Stories",
+            "createGeostory": "Créer une story",
             "createDashboard": "Créer un tableau de bord",
             "createNew": "Créer un nouveau",
             "addResource": "Ajouter une ressource",
@@ -57,7 +57,7 @@
             "viewDataset": "Visualiser dataset",
             "viewDatasets": "Afficher les ensembles de données",
             "viewMap": "Voir la carte",
-            "viewGeoStory": "Voir la GeoStory",
+            "viewGeoStory": "Voir la Story",
             "viewDocument": "Voir document",
             "viewImage": "Voir images",
             "viewVideo": "Voir video",
@@ -158,7 +158,7 @@
                 "unSupportedMedia": "Le format multimédia n'est pas pris en charge"
             },
             "errors": {
-                "noPermissions": "Vous n'êtes pas autorisé à ajouter une geostory"
+                "noPermissions": "Vous n'êtes pas autorisé à ajouter une story"
             },
             "print": {
                 "author": "Auteur",
@@ -276,7 +276,7 @@
             "syncErrorgeostoryTitle": "Impossible de synchroniser la géohistoire actuelle",
             "syncErrordashboardTitle": "Impossible de synchroniser le tableau de bord actuel",
             "syncErrorDefault": "Erreur réseau",
-            "syncSuccessgeostoryTitle": "Geostory synchronisée",
+            "syncSuccessgeostoryTitle": "Story synchronisée",
             "syncSuccessdashboardTitle": "Tableau de bord synchronisé",
             "syncSuccessMessage": "Synchronisé avec succès",
             "syncWarningTitle": "Impossible de synchroniser certaines ressources",
@@ -336,7 +336,7 @@
             "invalidBboxMsg": "L'extension du jeu de données dépasse l'étendue maximale du WGS84 [-180, -90, 180, 90]",
             "embedmap": "Intégrer cette carte",
             "embeddataset": "Intégrer cet ensemble de données",
-            "embedgeostory": "Intégrer cette Geostory",
+            "embedgeostory": "Intégrer cette Story",
             "embeddocument": "Intégrer ce document",
             "embeddashboard": "Intégrer ce Tableau de bord",
             "directLink": "Lien direct",

@@ -41,9 +41,9 @@
             "remoteServices": "Remote services",
             "map": "Map",
             "mapviewers": "MapViewers",
-            "geostory": "GeoStory",
-            "geostories": "GeoStories",
-            "createGeostory": "Create geostory",
+            "geostory": "Story",
+            "geostories": "Stories",
+            "createGeostory": "Create story",
             "createDashboard": "Create dashboard",
             "createNew": "Create new",
             "addResource": "Add Resource",
@@ -56,7 +56,7 @@
             "view": "View",
             "viewDataset": "View dataset",
             "viewMap": "View map",
-            "viewGeoStory": "View GeoStory",
+            "viewGeoStory": "View Story",
             "viewDocument": "View document",
             "viewImage": "View image",
             "viewVideo": "View video",
@@ -156,7 +156,7 @@
                 "unSupportedMedia": "Media format is unsupported"
             },
             "errors": {
-                "noPermissions": "You dont have permissions to add a geostory"
+                "noPermissions": "You dont have permissions to add a story"
             },
             "print": {
                 "author": "Author",
@@ -257,9 +257,9 @@
             "deleteStyleMessage": "Are you sure you want to delete this style?",
             "deleteStyleCancel": "No, don't delete it",
             "deleteStyleConfirm": "Yes, I'm sure",
-            "syncErrorTitle": "Cannot sync the current geostory",
+            "syncErrorTitle": "Cannot sync the current story",
             "syncErrorDefault": "Network error",
-            "syncSuccessTitle": "Geostory synced",
+            "syncSuccessTitle": "Story synced",
             "syncSuccessMessage": "Synchronized successfully",
             "syncWarningTitle": "Could not sync some resources",
             "syncErrorMessage": "Failed to sync resources",
@@ -458,7 +458,7 @@
             "columnOwner": "Owner",
             "dataset": "dataset",
             "map": "map",
-            "geostory": "geostory",
+            "geostory": "story",
             "document": "document",
             "dashboard": "dashboard",
             "mapviewer": "mapviewer",

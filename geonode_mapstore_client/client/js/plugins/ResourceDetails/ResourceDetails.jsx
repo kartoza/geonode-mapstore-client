@@ -109,13 +109,6 @@ function ResourceDetailsPanel({
                     "value": "{get(state('gnResourceData'), 'title')}"
                 },
                 {
-                    "type": "link",
-                    "labelId": "gnviewer.owner",
-                    "href": "{getOwnerProfileUrl(state('gnResourceData'))}",
-                    "value": "{getUserResourceName(context.get(state('gnResourceData'), 'owner'))}",
-                    "disableIf": "{not get(state('gnResourceData'), 'owner.username')}"
-                },
-                {
                     "type": "date",
                     "format": "YYYY-MM-DD HH:mm",
                     "labelId": "{getDateTypeLabelId(state('gnResourceData'))}",

@@ -37,9 +37,9 @@
             "remoteServices": "Serviços remotos",
             "map": "Mapa",
             "mapviewers": "Visualizações de Mapa",
-            "geostory": "GeoStory",
-            "geostories": "GeoStories",
-            "createGeostory": "Criar geostory",
+            "geostory": "Story",
+            "geostories": "Stories",
+            "createGeostory": "Criar story",
             "createDashboard": "Criar painel",
             "createNew": "Criar novo",
             "addResource": "Adicionar Recurso",
@@ -52,7 +52,7 @@
             "view": "Ver",
             "viewDataset": "Ver conjunto de dados",
             "viewMap": "Ver mapa",
-            "viewGeoStory": "Ver GeoStory",
+            "viewGeoStory": "Ver Story",
             "viewDocument": "Ver documento",
             "viewImage": "Ver imagem",
             "viewVideo": "Ver vídeo",
@@ -153,7 +153,7 @@
                 "unSupportedMedia": "Formato de mídia não suportado"
             },
             "errors": {
-                "noPermissions": "Você não tem permissão para adicionar um geostory"
+                "noPermissions": "Você não tem permissão para adicionar um story"
             }
         },
         "gnviewer": {
@@ -260,9 +260,9 @@
             "deleteStyleMessage": "Tem certeza que deseja excluir este estilo?",
             "deleteStyleCancel": "Não, não exclua",
             "deleteStyleConfirm": "Sim, tenho certeza",
-            "syncErrorTitle": "Não é possível sincronizar o geostory atual",
+            "syncErrorTitle": "Não é possível sincronizar o story atual",
             "syncErrorDefault": "Erro de Rede",
-            "syncSuccessTitle": "Geostory sincronizado",
+            "syncSuccessTitle": "Story sincronizado",
             "syncSuccessMessage": "Sincronizado com sucesso",
             "syncWarningTitle": "Não foi possível sincronizar alguns recursos",
             "syncErrorMessage": "Falha em sincronizar reecursos",
