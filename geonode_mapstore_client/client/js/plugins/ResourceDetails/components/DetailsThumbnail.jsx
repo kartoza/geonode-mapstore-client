@@ -169,7 +169,7 @@ function DetailsThumbnail({
                                 contain: false,
                                 width,
                                 height,
-                                type: 'image/jpg',
+                                type: 'image/jpeg',
                                 quality: 0.5
                             }}
                         />
