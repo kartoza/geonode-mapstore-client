@@ -47,7 +47,13 @@ const DetailsInfo = withScrollableTabs(DetailsInfoComp);
 
 const transformValue = (obj, messages) => {
     if (Array.isArray(obj)) {
-        return obj.map(item => transformValue(item, messages));
+        // Delft: an item of type "rows" is replaced by the fields of its value
+        // (e.g. one row per keyword category, see getKeywordGroups)
+        return obj
+            .reduce((acc, item) => item?.type === 'rows'
+                ? [...acc, ...(Array.isArray(item.value) ? item.value : [])]
+                : [...acc, item], [])
+            .map(item => transformValue(item, messages));
     }
     if (obj && typeof obj === 'object') {
         const { valueId, items, ...rest } = obj;

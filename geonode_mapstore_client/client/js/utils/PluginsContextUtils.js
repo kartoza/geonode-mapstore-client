@@ -92,6 +92,35 @@ function getCollaboratorProjects(groups) {
         }));
 }
 
+/**
+ * Delft: keywords grouped by their parent keyword (category).
+ */
+function getKeywordGroups(keywords) {
+    if (!isArray(keywords)) {
+        return [];
+    }
+    const groups = keywords.reduce((acc, keyword) => {
+        const key = keyword?.parent_slug || '_other';
+        const group = acc[key] || {
+            label: keyword?.parent_slug ? keyword.parent_name : 'Keywords',
+            keywords: []
+        };
+        return { ...acc, [key]: { ...group, keywords: [...group.keywords, keyword] } };
+    }, {});
+    return Object.keys(groups)
+        .sort((a, b) => (a === '_other' ? -1 : b === '_other' ? 1 : 0))
+        .map((key) => ({
+            type: 'query',
+            label: groups[key].label,
+            value: groups[key].keywords,
+            valueKey: 'name',
+            pathname: '/',
+            queryTemplate: {
+                [`filter_keywords{${key}.slug.in}`]: '${slug}'
+            }
+        }));
+}
+
 const getCreateNewMapLink = (resource) => {
     return `#/map/new?gn-dataset=${resource?.pk}:${resource?.subtype || ""}`;
 };
@@ -108,6 +137,7 @@ export const getPluginsContext = () => ({
     getProjectLink,
     getCollaboratorProjects,
     getRegionsHierarchy,
+    getKeywordGroups,
     isDocumentExternalSource,
     getCataloguePath,
     getCreateNewMapLink,

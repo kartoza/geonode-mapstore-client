@@ -153,31 +153,6 @@ function ResourceDetailsPanel({
                 },
                 {
                     "type": "query",
-                    "labelId": "gnviewer.category",
-                    "value": "{get(state('gnResourceData'), 'category.gn_description')}",
-                    "pathname": "/",
-                    "query": {
-                        "filter{category.identifier.in}": "{get(state('gnResourceData'), 'category.identifier')}"
-                    }
-                },
-                {
-                    "type": "link",
-                    "labelId": "gnviewer.pointOfContact",
-                    "value": "{getUserResourceNames(get(state('gnResourceData'), 'poc'))}",
-                    "disableIf": "{not get(state('gnResourceData'), 'poc')}"
-                },
-                {
-                    "type": "query",
-                    "labelId": "gnviewer.keywords",
-                    "value": "{get(state('gnResourceData'), 'keywords')}",
-                    "valueKey": "name",
-                    "pathname": "/",
-                    "queryTemplate": {
-                        "filter{keywords.slug.in}": "${slug}"
-                    }
-                },
-                {
-                    "type": "query",
                     "labelId": "gnviewer.regions",
                     "value": "{getRegionsHierarchy(get(state('gnResourceData'), 'regions'))}",
                     "valueKey": "name",
@@ -187,9 +162,39 @@ function ResourceDetailsPanel({
                     }
                 },
                 {
+                    "type": "rows",
+                    "value": "{getKeywordGroups(get(state('gnResourceData'), 'keywords'))}"
+                },
+                {
+                    "type": "link",
+                    "labelId": "gnviewer.pointOfContact",
+                    "value": "{getUserResourceNames(get(state('gnResourceData'), 'poc'))}",
+                    "disableIf": "{not get(state('gnResourceData'), 'poc')}"
+                },
+                {
+                    "type": "text",
+                    "labelId": "gnviewer.license",
+                    "value": "{get(state('gnResourceData'), 'license_title', get(state('gnResourceData'), 'license.identifier'))}"
+                },
+                {
                     "type": "text",
                     "labelId": "gnviewer.attribution",
                     "value": "{get(state('gnResourceData'), 'attribution')}"
+                },
+                {
+                    "type": "text",
+                    "labelId": "gnviewer.restriction",
+                    "value": "{get(state('gnResourceData'), 'restriction_code_type.identifier')}"
+                },
+                {
+                    "type": "text",
+                    "labelId": "gnviewer.edition",
+                    "value": "{get(state('gnResourceData'), 'edition')}"
+                },
+                {
+                    "type": "text",
+                    "labelId": "gnviewer.maintenanceFrequency",
+                    "value": "{get(state('gnResourceData'), 'maintenance_frequency_title', get(state('gnResourceData'), 'maintenance_frequency'))}"
                 },
                 {
                     "type": "text",
@@ -198,13 +203,13 @@ function ResourceDetailsPanel({
                 },
                 {
                     "type": "text",
-                    "labelId": "gnviewer.maintenanceFrequency",
-                    "value": "{get(state('gnResourceData'), 'maintenance_frequency_title', get(state('gnResourceData'), 'maintenance_frequency'))}"
+                    "labelId": "gnviewer.purpose",
+                    "value": "{get(state('gnResourceData'), 'raw_purpose')}"
                 },
                 {
-                    "type": "html",
-                    "labelId": "gnviewer.supplementalInformation",
-                    "value": "{get(state('gnResourceData'), 'supplemental_information')}"
+                    "type": "text",
+                    "labelId": "gnviewer.dataQuality",
+                    "value": "{get(state('gnResourceData'), 'raw_data_quality_statement')}"
                 },
                 {
                     "type": "date",
@@ -214,6 +219,16 @@ function ResourceDetailsPanel({
                         "start": "{get(state('gnResourceData'), 'temporal_extent_start')}",
                         "end": "{get(state('gnResourceData'), 'temporal_extent_end')}"
                     }
+                },
+                {
+                    "type": "text",
+                    "labelId": "gnviewer.spatialRepresentationType",
+                    "value": "{get(state('gnResourceData'), 'spatial_representation_type.identifier')}"
+                },
+                {
+                    "type": "html",
+                    "labelId": "gnviewer.supplementalInformation",
+                    "value": "{get(state('gnResourceData'), 'supplemental_information')}"
                 },
                 {
                     "type": "link",

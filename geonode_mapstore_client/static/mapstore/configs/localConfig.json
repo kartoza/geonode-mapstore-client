@@ -2528,29 +2528,14 @@
                                     "href": "{get(state('gnResourceSelectedLayerDataset'), 'href')}"
                                 },
                                 {
-                                    "type": "query",
-                                    "labelId": "gnviewer.category",
-                                    "value": "{get(state('gnResourceSelectedLayerDataset'), 'category.gn_description')}",
-                                    "pathname": "/",
-                                    "query": {
-                                        "filter{category.identifier}": "{get(state('gnResourceSelectedLayerDataset'), 'category.identifier')}"
-                                    }
-                                },
-                                {
                                     "type": "link",
                                     "labelId": "gnviewer.pointOfContact",
                                     "value": "{getUserResourceNames(get(state('gnResourceSelectedLayerDataset'), 'poc'))}",
                                     "disableIf": "{not get(state('gnResourceSelectedLayerDataset'), 'poc')}"
                                 },
                                 {
-                                    "type": "query",
-                                    "labelId": "gnviewer.keywords",
-                                    "value": "{get(state('gnResourceSelectedLayerDataset'), 'keywords')}",
-                                    "valueKey": "name",
-                                    "pathname": "/",
-                                    "queryTemplate": {
-                                        "filter{keywords.slug.in}": "${slug}"
-                                    }
+                                    "type": "rows",
+                                    "value": "{getKeywordGroups(get(state('gnResourceSelectedLayerDataset'), 'keywords'))}"
                                 },
                                 {
                                     "type": "query",
